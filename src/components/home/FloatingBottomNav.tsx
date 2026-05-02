@@ -32,7 +32,7 @@ export function FloatingBottomNav() {
 
   // Hide on certain routes
   const hiddenRoutes = ['/', '/login', '/register', '/splash', '/checkout', '/payment', '/order-success', '/forgot-password', '/reset-password'];
-  if (hiddenRoutes.some((route) => location.pathname === route)) {
+  if (hiddenRoutes.some((route) => location.pathname === route) || location.pathname.startsWith('/product/')) {
     return null;
   }
 

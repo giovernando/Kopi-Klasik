@@ -69,7 +69,7 @@ export default function ProductDetailPage() {
   const ratingBreakdown = [{ stars: 5, percentage: 70 }, { stars: 4, percentage: 20 }, { stars: 3, percentage: 7 }, { stars: 2, percentage: 2 }, { stars: 1, percentage: 1 }];
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen bg-background pb-44">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen bg-background pb-32">
       <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="relative h-72 bg-secondary overflow-hidden">
         <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
@@ -170,7 +170,7 @@ export default function ProductDetailPage() {
         </div>
       </motion.div>
 
-      <motion.div initial={{ y: 100 }} animate={{ y: 0 }} transition={{ type: 'spring', damping: 25 }} className="fixed bottom-[72px] left-0 right-0 max-w-md mx-auto bg-card/95 backdrop-blur-lg border-t border-border px-4 py-4 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.15)]">
+      <motion.div initial={{ y: 100 }} animate={{ y: 0 }} transition={{ type: 'spring', damping: 25 }} className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-card/95 backdrop-blur-lg border-t border-border px-4 py-4 pb-safe-bottom shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.15)]">
         <div className="flex items-center gap-4">
           <div className="flex-1">
             <p className="text-xs text-muted-foreground mb-0.5">{t('product.total')}</p>

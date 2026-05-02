@@ -48,48 +48,14 @@ export function TopNavbar() {
           >
             <motion.span 
               className="font-display text-xl font-bold text-foreground tracking-tight"
-              animate={isHomePage ? {
-                textShadow: [
-                  '0 0 0px hsl(28 85% 55% / 0)',
-                  '0 0 10px hsl(28 85% 55% / 0.3)',
-                  '0 0 0px hsl(28 85% 55% / 0)',
-                ],
-              } : {}}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
             >
               Kopi
             </motion.span>
             <motion.span 
               className="w-2 h-2 rounded-full bg-accent"
-              animate={isHomePage ? {
-                scale: [1, 1.3, 1],
-                opacity: [1, 0.7, 1],
-              } : {}}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
             />
             <motion.span 
               className="font-display text-xl font-bold text-foreground tracking-tight"
-              animate={isHomePage ? {
-                textShadow: [
-                  '0 0 0px hsl(28 85% 55% / 0)',
-                  '0 0 10px hsl(28 85% 55% / 0.3)',
-                  '0 0 0px hsl(28 85% 55% / 0)',
-                ],
-              } : {}}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay: 0.5,
-              }}
             >
               Klasik
             </motion.span>
