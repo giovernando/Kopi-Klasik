@@ -3,11 +3,13 @@ import { Bell } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { haptics } from '@/utils/haptics';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useAuthStore } from '@/stores/authStore';
 
 export function TopNavbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname === '/home';
+  const { user } = useAuthStore();
 
   return (
     <motion.header
@@ -27,9 +29,9 @@ export function TopNavbar() {
             }}
           >
             <Avatar className="w-10 h-10 border-2 border-accent/20">
-              <AvatarImage src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" />
+              <AvatarImage src={user?.avatar} alt={user?.name} />
               <AvatarFallback className="bg-accent text-accent-foreground font-semibold">
-                U
+                {user?.name?.charAt(0) || 'U'}
               </AvatarFallback>
             </Avatar>
           </motion.button>
