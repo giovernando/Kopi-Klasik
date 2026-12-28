@@ -4,10 +4,14 @@ import type { ReactNode } from 'react'
 
 interface AssistedPasswordConfirmationProps {
   password: string
+  onConfirmPasswordChange?: (confirmPassword: string) => void
   children?: ReactNode
 }
 
-export function AssistedPasswordConfirmation({ password }: AssistedPasswordConfirmationProps) {
+export function AssistedPasswordConfirmation({
+  password,
+  onConfirmPasswordChange,
+}: AssistedPasswordConfirmationProps) {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [shake, setShake] = useState(false)
 
@@ -20,7 +24,9 @@ export function AssistedPasswordConfirmation({ password }: AssistedPasswordConfi
     ) {
       setShake(true)
     } else {
-      setConfirmPassword(e.target.value)
+      const value = e.target.value
+      setConfirmPassword(value)
+      onConfirmPasswordChange?.(value)
     }
   }
 
