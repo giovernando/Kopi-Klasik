@@ -75,7 +75,7 @@ export const useAuthStore = create<AuthStore>()((set) => ({
 
     if (error) {
       set({ isLoading: false });
-      if (error.message.includes('Email not confirmed')) {
+      if (error.code === 'email_not_confirmed' || error.message.toLowerCase().includes('email not confirmed')) {
         return { success: false, user: null, needsVerification: true };
       }
       return { success: false, user: null };
