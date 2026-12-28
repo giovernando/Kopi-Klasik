@@ -37,8 +37,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-orange-50 via-orange-50/50 to-background pb-28">
-      <TopNavbar />
-      <div className="sticky top-0 z-40 bg-gradient-to-b from-orange-50 to-orange-50/95 backdrop-blur-md shadow-sm">
+      <div className="sticky top-0 z-50 bg-gradient-to-b from-orange-50 to-orange-50/95 backdrop-blur-md shadow-sm">
+        <TopNavbar />
         <div className="px-4 py-3 space-y-2">
           <SearchBar />
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">

@@ -116,7 +116,10 @@ export default function MenuPage() {
   return (
     <PageContainer title="Menu">
       {/* Search */}
-      <div className="relative mb-4">
+      <div
+        className="relative sticky z-30 -mx-4 px-4 py-2 mb-3 bg-background/90 backdrop-blur-md"
+        style={{ top: 'calc(3.5rem + env(safe-area-inset-top))' }}
+      >
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input
           type="text"
@@ -135,8 +138,8 @@ export default function MenuPage() {
         )}
       </div>
 
-      {/* Sticky Category Filter */}
-      <div className="sticky top-0 z-40 bg-background -mx-4 px-4 py-2 mb-4 border-b border-border">
+      {/* Category Filter */}
+      <div className="mb-4">
         <div className="flex gap-2 overflow-x-auto scrollbar-hide">
           <button
             onClick={() => handleCategoryChange('all')}

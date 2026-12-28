@@ -31,6 +31,7 @@ export default function SettingsPage() {
   const [showProfileEdit, setShowProfileEdit] = useState(false);
   const [showLanguageDialog, setShowLanguageDialog] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
   
   // Crop state
   const [cropImageSrc, setCropImageSrc] = useState<string | null>(null);
@@ -48,11 +49,40 @@ export default function SettingsPage() {
   }, [darkMode]);
 
   const handleSaveProfile = async () => {
-    if (user) {
-      await supabase.from('profiles').update({ name: editName, phone: editPhone }).eq('user_id', user.id);
-      setUser({ ...user, name: editName, phone: editPhone });
+    if (!user) return;
+
+    const name = editName.trim();
+    const phone = editPhone.trim();
+    if (!name) {
+      toast({ title: t('toast.error'), description: t('toast.fillAllFields'), variant: 'destructive' });
+      return;
+    }
+
+    setSavingProfile(true);
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ name, phone: phone || null })
+        .eq('user_id', user.id)
+        .select('user_id')
+        .single();
+
+      if (error) {
+        toast({ title: t('toast.error'), description: error.message, variant: 'destructive' });
+        return;
+      }
+
+      setUser({ ...user, name, phone: phone || undefined });
       toast({ title: t('toast.profileUpdated'), description: t('toast.profileSaved') });
       setShowProfileEdit(false);
+    } catch (error) {
+      toast({
+        title: t('toast.error'),
+        description: error instanceof Error ? error.message : String(error),
+        variant: 'destructive',
+      });
+    } finally {
+      setSavingProfile(false);
     }
   };
 
@@ -205,7 +235,7 @@ export default function SettingsPage() {
               <Input value={user?.email || ''} disabled className="bg-muted" />
               <p className="text-xs text-muted-foreground">{t('settings.emailHint')}</p>
             </div>
-            <Button variant="accent" className="w-full" onClick={handleSaveProfile}>{t('settings.save')}</Button>
+            <Button variant="accent" className="w-full" onClick={handleSaveProfile} disabled={savingProfile || !editName.trim()}>{t('settings.save')}</Button>
           </div>
         </DialogContent>
       </Dialog>
