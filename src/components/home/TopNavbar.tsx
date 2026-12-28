@@ -16,7 +16,7 @@ export function TopNavbar() {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="sticky top-0 z-50 px-4 pt-safe-top"
+      className="px-4 pt-safe-top"
     >
       <div className="bg-card/95 backdrop-blur-md rounded-2xl shadow-card mt-3 px-4 py-3">
         <div className="flex items-center justify-between">
